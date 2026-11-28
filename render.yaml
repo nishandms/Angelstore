@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: angelstore-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build:shared && npm run prisma:generate:pg --workspace=@angelstore/api && npm run build --workspace=@angelstore/api
+    startCommand: npm run start --workspace=@angelstore/api
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PLATFORM_BASE_DOMAIN
+        value: angelstore.vercel.app
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: store-assets

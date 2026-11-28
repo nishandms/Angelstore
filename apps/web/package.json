@@ -1,0 +1,26 @@
+{
+  "name": "@angelstore/web",
+  "version": "1.0.0",
+  "description": "Dynamic Multi-Tenant Next.js Storefront Renderer for AngelStore",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "verify:storefront": "tsx tests/verify-storefront.ts"
+  },
+  "dependencies": {
+    "@angelstore/shared": "*",
+    "next": "^16.4.6",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.2",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "tsx": "^4.15.4",
+    "typescript": "^5.4.5"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "angelstore-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AngelStore - Mobile-First Multi-Tenant E-Commerce SaaS Platform",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:shared": "npm run build --workspace=@angelstore/shared",
+    "test:phase1": "npm run test:phase1 --workspace=@angelstore/api",
+    "test:phase2": "npm run test:phase2 --workspace=@angelstore/api",
+    "test:phase3": "npm run verify:screens --workspace=@angelstore/mobile",
+    "test:phase4": "npm run verify:storefront --workspace=@angelstore/web",
+    "test:all": "npm run test:phase1 && npm run test:phase2 && npm run test:phase3 && npm run test:phase4",
+    "test:angelstore": "tsx tests/e2e-angelstore.ts",
+    "dev:api": "npm run dev --workspace=@angelstore/api",
+    "dev:web": "npm run dev --workspace=@angelstore/web",
+    "dev:mobile": "npm run start --workspace=@angelstore/mobile"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "~57.0.18",
+    "react-dom": "19.2.3",
+    "react-native-web": "^0.21.2"
+  }
+}
